@@ -1,7 +1,7 @@
 {
   "_type": "export",
   "__export_format": 4,
-  "__export_date": "2026-11-10T12:00:00.000Z",
+  "__export_date": "2026-12-13T12:00:00.000Z",
   "__export_source": "insomnia.desktop.app:v13.3.0",
   "resources": [
     {
@@ -94,7 +94,51 @@
           "value": "application/json"
         }
       ],
-      "metaSortKey": 3
+      "metaSortKey": 6
+    },
+    {
+      "_id": "req_buscar_aluno_id",
+      "_type": "request",
+      "parentId": "fld_02_alunos",
+      "name": "Buscar aluno por ID",
+      "description": "O número no fim da URL é o id do aluno (req.params.id). Se não existir, a API responde 404 Not Found.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/alunos/1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": 0
+    },
+    {
+      "_id": "req_atualizar_aluno",
+      "_type": "request",
+      "parentId": "fld_02_alunos",
+      "name": "Atualizar aluno",
+      "description": "O id vem da URL e os dados vêm do corpo JSON. Nesta versão o PUT envia todos os campos.",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/alunos/1",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Luiz Matheus Bezerra\",\n  \"email\": \"luiz@email.com\",\n  \"curso\": \"SI\",\n  \"turma\": \"5 SI\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_excluir_aluno",
+      "_type": "request",
+      "parentId": "fld_02_alunos",
+      "name": "Excluir aluno",
+      "description": "Exclui o aluno do id informado na URL. Enviando de novo, a API responde 404 Not Found.",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/alunos/1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": 5
     }
   ]
 }

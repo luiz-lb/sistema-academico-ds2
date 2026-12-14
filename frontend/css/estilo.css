@@ -198,3 +198,44 @@ button:disabled {
 .mensagem.informacao {
     color: #1d4ed8;
 }
+
+/* ---------- Versão 1.4: edição e exclusão ---------- */
+
+/* Botão cinza "Cancelar edição" */
+.botao-secundario {
+    background-color: #64748b;
+}
+
+.botao-secundario:hover {
+    background-color: #475569;
+}
+
+/* Organiza os botões Editar e Excluir na célula da tabela */
+.acoes-tabela {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Botões da tabela são menores que os do formulário */
+.acoes-tabela button {
+    padding: 8px 12px;
+}
+
+/*
+ * Cores dos botões da tabela.
+ * O ".acoes-tabela" na frente deixa a regra mais forte que o "button:hover"
+ * lá de cima, senão os botões ficariam azul-escuro ao passar o mouse.
+ */
+.acoes-tabela .botao-editar {
+    background-color: #2563eb;
+}
+
+.acoes-tabela .botao-excluir {
+    background-color: #dc2626;
+}
+
+/* Efeito ao passar o mouse */
+.acoes-tabela button:hover {
+    opacity: 0.85;
+}

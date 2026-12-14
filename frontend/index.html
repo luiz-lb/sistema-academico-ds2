@@ -25,7 +25,7 @@
     <header class="cabecalho">
         <div class="container">
             <h1>Sistema Acadêmico DS II</h1>
-            <p>Versão 1.2 - cadastro de alunos com API em Express</p>
+            <p>Versão 1.4 - cadastro, edição e exclusão de alunos</p>
         </div>
     </header>
 
@@ -34,7 +34,7 @@
         <!-- Formulário de cadastro -->
         <section class="cartao">
             <h2>Cadastro de aluno</h2>
-            <p>Preencha os campos abaixo para cadastrar um aluno.</p>
+            <p>Preencha os campos abaixo para cadastrar um aluno ou clique em Editar na tabela.</p>
 
             <!--
                 novalidate desliga a validação automática do navegador,
@@ -69,13 +69,22 @@
                     </div>
                 </div>
 
+                <!-- Agrupa os botões do formulário -->
                 <div class="acoes-formulario">
                     <!--
                         type="submit" dispara o evento submit do formulário.
-                        O id é usado pela View para desabilitar o botão enquanto salva.
-                        (o botão "Limpar dados" saiu porque os dados agora ficam no backend)
+                        O texto dele é trocado pela View:
+                        Cadastrar aluno / Atualizar aluno / Salvando... / Atualizando...
                     -->
-                    <button type="submit" id="botao-salvar">Cadastrar aluno</button>
+                    <button id="botao-salvar" type="submit">Cadastrar aluno</button>
+
+                    <!--
+                        Cancela a edição e volta o formulário para o modo de cadastro.
+                        O hidden deixa o botão escondido enquanto ninguém está sendo editado.
+                    -->
+                    <button id="botao-cancelar" class="botao-secundario" type="button" hidden>
+                        Cancelar edição
+                    </button>
                 </div>
             </form>
 
@@ -102,6 +111,8 @@
                             <th>Curso</th>
                             <th>Turma</th>
                             <th>Situação</th>
+                            <!-- Coluna nova da versão 1.4: botões Editar e Excluir -->
+                            <th>Ações</th>
                         </tr>
                     </thead>
 
@@ -114,7 +125,7 @@
         <!-- Lista de alunos em formato JSON -->
         <section class="cartao">
             <h2>Representação em JSON</h2>
-            <p>Lista recebida da API, atualizada após cada cadastro.</p>
+            <p>Lista recebida da API, atualizada após cada operação.</p>
 
             <pre id="saida-json">[]</pre>
         </section>
